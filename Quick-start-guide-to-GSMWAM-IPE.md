@@ -36,6 +36,13 @@ For instance, to distclean WAM before rebuilding GSMWAM-IPE, you may type:
 gmake -j app=coupledWAM_IPE distclean_WAM
 ```
 
+## Working with submodules
+When switching to a different branch in GSMWAM-IPE make sure to update all included submodules:
+```
+cd GSDWAM-IPE
+git submodule update --recursive
+```
+
 # Run
 The current WAM-IPE scripts can be used to run GSMWAM-IPE coupled and standalone WAM or IPE.
 These scripts have been ported to GSDWAM-IPE branch [wam-ipe_scripts](https://github.com/NOAA-SWPC/GSMWAM-IPE/tree/wam-ipe_scripts), in the `GSDWAM-IPE/scripts` subdirectory.
