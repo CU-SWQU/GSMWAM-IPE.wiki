@@ -10,7 +10,7 @@ git clone -b my_feature --recursive https://github.com/NOAA-SWPC/GSMWAM-IPE.git
 
 # Build
 ```
-cd GSDWAM-IPE/NEMS
+cd GSMWAM-IPE/NEMS
 ```
 ### Coupled WAM-IPE
 ```
