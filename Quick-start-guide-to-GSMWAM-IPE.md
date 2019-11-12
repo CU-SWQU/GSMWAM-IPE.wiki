@@ -37,10 +37,33 @@ gmake -j app=coupledWAM_IPE distclean_WAM
 ```
 
 ## Working with submodules
-When switching to a different branch in GSMWAM-IPE make sure to update all included submodules:
+When switching to a different GSMWAM-IPE branch with `git checkout` make sure to update all included submodules:
 ```
 cd GSMWAM-IPE
 git submodule update --recursive
+```
+
+## Building in debug mode
+GSMWAM-IPE and its components can be built in debug mode by adding the following component-specific settings to the `*.appBuilder` files for NEMS, IPE, and WAM, respectively. 
+
+```
+NEMS_BUILDOPT=DEBUG=Y
+IPE_MAKEOPT=DEBUG=Y
+WAM_MAKEOPT=DEBUG=Y
+```
+
+For instance, to build the coupled WAM-IPE system in debug mode, the `coupledWAM_IPE.appBuilder` file should look as follows:
+
+```
+# Coupled WAM-IPE
+#
+## NEMS Application Builder file
+
+COMPONENTS=( WAM IPE )
+
+NEMS_BUILDOPT=DEBUG=Y
+IPE_MAKEOPT=DEBUG=Y
+WAM_MAKEOPT=DEBUG=Y
 ```
 
 # Run
