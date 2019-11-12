@@ -39,12 +39,12 @@ gmake -j app=coupledWAM_IPE distclean_WAM
 ## Working with submodules
 When switching to a different branch in GSMWAM-IPE make sure to update all included submodules:
 ```
-cd GSDWAM-IPE
+cd GSMWAM-IPE
 git submodule update --recursive
 ```
 
 # Run
 The current WAM-IPE scripts can be used to run GSMWAM-IPE coupled and standalone WAM or IPE.
-These scripts have been ported to GSDWAM-IPE branch [wam-ipe_scripts](https://github.com/NOAA-SWPC/GSMWAM-IPE/tree/wam-ipe_scripts), in the `GSDWAM-IPE/scripts` subdirectory.
+These scripts have been ported to GSMWAM-IPE branch [wam-ipe_scripts](https://github.com/NOAA-SWPC/GSMWAM-IPE/tree/wam-ipe_scripts), in the `GSMWAM-IPE/scripts` subdirectory.
 
 **NOTE:** The SWPC mediator _only_ supports ESMF coupling fields whose data is distributed over _one_ Decomposition Element (DE) on the local Persistent Execution Thread (PET). This means that data associated with each imported and exported field should be distributed over the mediator's MPI tasks in a 1:1 fashion. This is ensured by setting `NPROCMED` at least equal to the maximum between `NPROCIPE` and `NPROCWAM` in your compset script before running a coupled simulation.
