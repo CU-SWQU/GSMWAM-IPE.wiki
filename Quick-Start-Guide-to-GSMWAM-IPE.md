@@ -21,9 +21,8 @@ gmake -j app=coupledWAM_IPE build
 gmake -j app=standaloneWAM build
 ```
 ### Standalone IPE
-```
-gmake -j app=standaloneIPE build
-```
+
+For instructions on how to build standalone IPE please see the [IPE Quick Start Guide](https://github.com/NOAA-SWPC/IPE/wiki/IPE-Quick-Start-Guide).
 
 ## To clean/distclean
 ```
