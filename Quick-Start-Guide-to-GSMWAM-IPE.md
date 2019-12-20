@@ -36,10 +36,54 @@ gmake -j app=coupledWAM_IPE distclean_WAM
 ```
 
 ## Working with submodules
-When switching to a different GSMWAM-IPE branch with `git checkout` make sure to update all included submodules:
+Submodules are Git repositories nested inside (or linked to) a parent repository at a given commit (SHA).
+
+When switching to a different GSMWAM-IPE branch with `git checkout` make sure to update all included submodules. For example:
 ```
 cd GSMWAM-IPE
+git checkout my_feature
 git submodule update --recursive
+```
+Note that when cloning a repository that includes submodules, or checking out a given branch/revision, Git checks out each submodule in a '**detached HEAD**' state. This is because a submodule points to a commit (not a branch), and such commit may belong to multiple branches. If you commit changes within a submodule in a 'detached HEAD' state and try to push them to the remote repository, you will get the following error message:
+```
+fatal: You are not currently on a branch.
+To push the history leading to the current (detached HEAD)
+state now, use
+
+    git push origin HEAD:<name-of-remote-branch>
+```
+Therefore, make sure to check the submodule's status using `git status` **_before_** starting to work in a submodule. If the submodule is in a 'detached HEAD' state, Git will output a message like the one reported below:
+```
+$ git status
+* (HEAD detached at 4cc1840)
+```
+You should then checkout your corresponding work branch before proceeding. To find out which branch a given commit belongs to, you may use the following command:
+```
+git branch -a --contains 4cc1840
+```
+which returns a list of all branches containing the commit:
+```
+* (HEAD detached from 4cc1840)
+  master
+  remotes/origin/HEAD -> origin/master
+  remotes/origin/develop
+  remotes/origin/master
+  remotes/origin/netcdf_output
+```
+If you accidentally added a number of commits to your submodule repository before realizing it was in 'detached HEAD' state, you may either:
+ 
+1. create a temporary branch (_e.g._ `temp`), then checkout your feature branch and merge the temporary branch into it: 
+```
+git checkout -b temp       (your commits are now saved in branch 'temp')
+git checkout my_feature    (checkout your proper work branch)
+git merge temp             (merge your commits into your work branch)
+git branch -d temp         (delete the temporary branch)
+```
+2. or use `git cherry-pick` to individually select those commits (_e.g._ `17de781`) you want to transfer to your feature branch (_e.g._ `my_feature`)
+```
+git log                    (list your latest commits)
+git checkout my_feature
+git cherry-pick 17de781    (add commit 17de781 to your work branch)
 ```
 
 ## Building in debug mode
