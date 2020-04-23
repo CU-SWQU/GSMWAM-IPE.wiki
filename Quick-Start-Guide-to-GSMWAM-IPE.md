@@ -16,6 +16,10 @@ cd GSMWAM-IPE/NEMS
 ```
 gmake -j app=coupledWAM_IPE build
 ```
+### Coupled WAM-IPE and SWIO
+```
+gmake -j app=coupledWAM_IPE_SWIO build
+```
 ### Standalone WAM
 ```
 gmake -j app=standaloneWAM build
