@@ -1,4 +1,4 @@
-<inputinbox>
+[[inputinbox]]
 Current method:
 
 1. In GSMWAM-IPE/scripts/compsets/*.config
@@ -26,4 +26,4 @@ runSeq::
     IPM -> IO
   @
 ::
-<inputinbox>
+[[inputinbox]]
