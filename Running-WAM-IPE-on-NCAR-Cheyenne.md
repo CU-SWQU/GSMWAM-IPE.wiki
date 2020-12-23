@@ -1,4 +1,4 @@
-###To obtain, compile, and run the WAM-IPE, please follow the following steps on Cheyenne. 
+### To obtain, compile, and run the WAM-IPE, please follow the following steps on Cheyenne. 
 ```
 git clone --recursive https://github.com/NOAA-SWPC/GSMWAM-IPE.git
 ```
