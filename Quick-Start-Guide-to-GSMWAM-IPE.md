@@ -1,11 +1,11 @@
 # Download/clone:
 ### master branch
 ```
-git clone --recursive https://github.com/NOAA-SWPC/GSMWAM-IPE.git
+git clone --recursive https://github.com/CU-SWQU/GSMWAM-IPE.git
 ```
 ### 'my_feature' branch/tag:
 ```
-git clone -b my_feature --recursive https://github.com/NOAA-SWPC/GSMWAM-IPE.git
+git clone -b my_feature --recursive https://github.com/CU-SWQU/GSMWAM-IPE.git
 ```
 
 # Build
@@ -14,29 +14,29 @@ cd GSMWAM-IPE/NEMS
 ```
 ### Coupled WAM-IPE
 ```
-gmake -j app=coupledWAM_IPE build
+gmake -j8 app=coupledWAM_IPE build
 ```
 ### Coupled WAM-IPE and SWIO
 ```
-gmake -j app=coupledWAM_IPE_SWIO build
+gmake -j8 app=coupledWAM_IPE_SWIO build
 ```
 ### Standalone WAM
 ```
-gmake -j app=standaloneWAM build
+gmake -j8 app=standaloneWAM build
 ```
 ### Standalone IPE
 
-For instructions on how to build standalone IPE please see the [IPE Quick Start Guide](https://github.com/NOAA-SWPC/IPE/wiki/IPE-Quick-Start-Guide).
+For instructions on how to build standalone IPE please see the [IPE Quick Start Guide](https://github.com/CU-SWQU/IPE/wiki/IPE-Quick-Start-Guide).
 
 ## To clean/distclean
 ```
-gmake -j app=standaloneIPE clean
-gmake -j app=standaloneIPE distclean
+gmake -j8 app=standaloneIPE clean
+gmake -j8 app=standaloneIPE distclean
 ```
 You may also clean/distclean individual components by adding the `_<COMPONENT>` suffix to the Makefile target.
 For instance, to distclean WAM before rebuilding GSMWAM-IPE, you may type:
 ```
-gmake -j app=coupledWAM_IPE distclean_WAM
+gmake -j8 app=coupledWAM_IPE distclean_WAM
 ```
 
 ## Working with submodules
@@ -115,6 +115,7 @@ WAM_MAKEOPT=DEBUG=Y
 
 # Run
 The current WAM-IPE scripts can be used to run GSMWAM-IPE coupled and standalone WAM or IPE.
-These scripts have been ported to GSMWAM-IPE branch [wam-ipe_scripts](https://github.com/NOAA-SWPC/GSMWAM-IPE/tree/wam-ipe_scripts), in the `GSMWAM-IPE/scripts` subdirectory.
+
+A default script for Cheyenne exists such that you can `./submit.sh cheyenne.config` in `scripts/compsets` and it will create a job.
 
 **NOTE:** The SWPC mediator _only_ supports ESMF coupling fields whose data is distributed over _one_ Decomposition Element (DE) on the local Persistent Execution Thread (PET). This means that data associated with each imported and exported field should be distributed over the mediator's MPI tasks in a 1:1 fashion. This is ensured by setting `NPROCMED` at least equal to the maximum between `NPROCIPE` and `NPROCWAM` in your compset script before running a coupled simulation.
