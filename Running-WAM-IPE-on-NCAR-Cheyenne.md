@@ -3,7 +3,7 @@
 git clone --recursive https://github.com/CU-SWQU/GSMWAM-IPE.git
 cd GSMWAM-IPE/NEMS
 gmake -j8 app=coupledWAM_IPE_SWIO build
-cd ..scripts/compsets
+cd ../scripts/compsets
 ./submit.sh cheyenne.config
 ```
 2. To change the NetCDF model output parameters, please modify the swio.ipe.rc and swio.wam.rc files under GSMWAM-IPE/scripts/compsets/parm folder. 
